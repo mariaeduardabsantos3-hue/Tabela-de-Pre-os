@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabela de Preços - Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #2D2D2D;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            background: #2D2D2D;
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-30px, -30px); }
+        }
+
+        .profile {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .profile-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #2D2D2D;
+            text-align: center;
+            padding: 20px;
+            font-weight: 600;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .category {
+            margin-bottom: 50px;
+        }
+
+        .category-title {
+            font-family: 'Montserrat', sans-serif;
+            color: #2D2D2D;
+            font-size: 1.8em;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #2D2D2D;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 12px;
+        }
+
+        thead th {
+            font-family: 'Montserrat', sans-serif;
+            background: #2D2D2D;
+            color: white;
+            padding: 18px;
+            text-align: left;
+            font-size: 1.1em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        thead th:first-child {
+            border-radius: 10px 0 0 10px;
+        }
+
+        thead th:last-child {
+            border-radius: 0 10px 10px 0;
+            text-align: right;
+        }
+
+        tbody tr {
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(45, 45, 45, 0.2);
+        }
+
+        tbody td {
+            padding: 20px 18px;
+            border: none;
+        }
+
+        tbody td:first-child {
+            border-radius: 10px 0 0 10px;
+            font-weight: 500;
+            color: #2d3748;
+        }
+
+        tbody td:last-child {
+            border-radius: 0 10px 10px 0;
+            text-align: right;
+            font-weight: 700;
+            color: #2D2D2D;
+            font-size: 1.1em;
+        }
+
+        .service-name {
+            font-size: 1.05em;
+            margin-bottom: 5px;
+        }
+
+        .service-details {
+            font-size: 0.85em;
+            color: #718096;
+            line-height: 1.6;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 30px 40px;
+            text-align: center;
+            color: #718096;
+            font-size: 0.95em;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .category-title {
+                font-size: 1.4em;
+            }
+
+            thead th, tbody td {
+                padding: 12px 10px;
+                font-size: 0.9em;
+            }
+
+            .service-name {
+                font-size: 0.95em;
+            }
+
+            .service-details {
+                font-size: 0.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Tabela de Preços</h1>
+            <p class="subtitle">Serviços de Design Profissional</p>
+        </div>
+
+        <div class="content">
+            <!-- IDENTIDADE VISUAL -->
+            <div class="category">
+                <h2 class="category-title">
+                    Identidade Visual
+                </h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Serviço</th>
+                            <th>Preço</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="service-name">Identidade Visual Simples</div>
+                                <div class="service-details">Logo principal + 1 variação | Paleta de cores | Tipografia | Manual básico</div>
+                            </td>
+                            <td>R$ 500,00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Identidade Visual Completa</div>
+                                <div class="service-details">Logo principal + Todas as variações necessárias | Paleta completa | Sistema tipográfico | Elementos gráficos e padrões | Manual de marca extenso (PDF) | Ícones para destaques de Instagram | Artes digitais para redes sociais</div>
+                            </td>
+                            <td>R$ 800,00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- ARTES DIGITAIS -->
+            <div class="category">
+                <h2 class="category-title">
+                    Artes Digitais
+                </h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Serviço</th>
+                            <th>Preço</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="service-name">Posts para Instagram (Feed)</div>
+                                <div class="service-details">Formato 1080x1350px | Artes estáticas | Com sua identidade visual (por arte)</div>
+                            </td>
+                            <td>R$ 50,00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Pacote de Posts (Feed)</div>
+                                <div class="service-details">10 posts | Formato 1080x1350px | Artes estáticas</div>
+                            </td>
+                            <td>R$ 400,00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Stories para Instagram</div>
+                                <div class="service-details">Formato 1080x1920px | Artes estáticas (por arte)</div>
+                            </td>
+                            <td>R$ 40,00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Pacote de Stories</div>
+                                <div class="service-details">10 stories | 1080x1920px | Linha visual coerente</div>
+                            </td>
+                            <td>R$ 320,00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Carrossel para Instagram</div>
+                                <div class="service-details">Até 6 slides (por carrossel)</div>
+                            </td>
+                            <td>R$ 90,00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">E-book ou Apostila Digital</div>
+                                <div class="service-details">Design completo de capa e miolo | Diagramação profissional (até 20 páginas) | Páginas adicionais: R$ 15,00</div>
+                            </td>
+                            <td>R$ 600,00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Apresentação PowerPoint/PDF</div>
+                                <div class="service-details">Template personalizado | Até 15 slides</div>
+                            </td>
+                            <td>R$ 400,00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Convite Digital</div>
+                                <div class="service-details">Para eventos | Animado ou estático | Formato para WhatsApp/Instagram</div>
+                            </td>
+                            <td>R$ 80,00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Cardápio Digital Simples</div>
+                                <div class="service-details">Até 2 páginas | Formato para Instagram ou WhatsApp</div>
+                            </td>
+                            <td>R$ 150,00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Cardápio Digital Completo</div>
+                                <div class="service-details">Até 6 páginas | Design profissional com categorias</div>
+                            </td>
+                            <td>R$ 350,00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Mídia Kit Digital</div>
+                                <div class="service-details">Apresentação da marca | Até 10 páginas | Design editorial</div>
+                            </td>
+                            <td>R$ 500,00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Landing Page (Layout)</div>
+                                <div class="service-details">Design de 1 página | Entrega em formato editável (Figma/PSD) | Versão desktop + mobile</div>
+                            </td>
+                            <td>R$ 700,00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Materiais para Anúncios Online</div>
+                                <div class="service-details">Banners para Google Ads, Facebook Ads | Diversos tamanhos | 5 variações</div>
+                            </td>
+                            <td>R$ 350,00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- ARTES IMPRESSAS -->
+            <div class="category">
+                <h2 class="category-title">
+                    Artes Impressas
+                </h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Serviço</th>
+                            <th>Preço</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="service-name">Cartões de Visita</div>
+                                <div class="service-details">Frente e verso | 9x5cm | Arte final para impressão</div>
+                            </td>
+                            <td>R$ 150,00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Papel Timbrado</div>
+                                <div class="service-details">A4 (21x29,7cm) | Cabeçalho e rodapé</div>
+                            </td>
+                            <td>R$ 150,00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Pastas Corporativas</div>
+                                <div class="service-details">Arte externa e interna (opcional) | Formato padrão | Com faca de corte</div>
+                            </td>
+                            <td>R$ 180,00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Envelopes Personalizados</div>
+                                <div class="service-details">Diversos tamanhos disponíveis | Arte final (por tamanho)</div>
+                            </td>
+                            <td>R$ 100,00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Flyers e Panfletos</div>
+                                <div class="service-details">A5 (14,8x21cm) | Frente ou frente/verso | Arte final</div>
+                            </td>
+                            <td>R$ 80,00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Folders</div>
+                                <div class="service-details">Dobra simples, dupla, tríptico etc.</div>
+                            </td>
+                            <td>R$ 220,00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Cartaz A3</div>
+                                <div class="service-details">Arte final para impressão</div>
+                            </td>
+                            <td>R$ 120,00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Cartaz A2</div>
+                                <div class="service-details">Arte final para impressão</div>
+                            </td>
+                            <td>R$ 180,00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Banners e Faixas</div>
+                                <div class="service-details">1m a 3m de largura | Arte final com sangria</div>
+                            </td>
+                            <td>R$ 280,00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Outdoor/Frontlight</div>
+                                <div class="service-details">Dimensões padrão ou personalizadas</div>
+                            </td>
+                            <td>R$ 400,00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Catálogos e Revistas Institucionais</div>
+                                <div class="service-details">Design de capa e miolo | Diagramação completa | A4 | Páginas adicionais: R$ 30,00</div>
+                            </td>
+                            <td>R$ 500,00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Cardápio Impresso Simples</div>
+                                <div class="service-details">Até 2 páginas (frente e verso) | A4 ou tamanho personalizado</div>
+                            </td>
+                            <td>R$ 180,00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Cardápio Impresso Completo</div>
+                                <div class="service-details">Até 6 páginas | Design profissional com categorias | A4 ou tamanho personalizado</div>
+                            </td>
+                            <td>R$ 300,00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Guardanapos Personalizados</div>
+                                <div class="service-details">Arte para impressão | Tamanho padrão</div>
+                            </td>
+                            <td>R$ 80,00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Convites</div>
+                                <div class="service-details">Casamentos, aniversários, eventos | 10x15cm (padrão) | Frente ou frente/verso</div>
+                            </td>
+                            <td>R$ 100,00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Design de Embalagens</div>
+                                <div class="service-details">Caixa, rótulo ou sacola | Design para 1 face | Com faca de corte | Design pré-montado por unidade: R$ 80,00</div>
+                            </td>
+                            <td>R$ 250,00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Adesivos</div>
+                                <div class="service-details">Diversos tamanhos e formatos | Arte vetorizada (por modelo)</div>
+                            </td>
+                            <td>R$ 60,00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Todos os valores são para projetos padrão e podem variar conforme complexidade</p>
+            <p>Entre em contato para orçamentos personalizados!</p>
+        </div>
+    </div>
+</body>
+</html>
